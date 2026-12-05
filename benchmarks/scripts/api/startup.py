@@ -79,30 +79,37 @@ def runIsolationVerificationQuestion(bf,query:IsolationQuery):
     if assumptionLocations == "":
         if defaultAssumption == "":
             result = bf.q.whirlpoolIsolation(
+            # result = bf.q.safety(
                 target=query.targetProperty(),
                 location=query.targetLocation(),
                 exact_communities=query.getExactCommunities(),
                 isolate_violations=query.getIsolateViolations(),
-                compute_data_plane=query.getComputeDP()).answer()
+                compute_data_plane=query.getComputeDP()
+                ).answer()
         else:
             result = bf.q.whirlpoolIsolation(
+            # result = bf.q.safety(
                 target=query.targetProperty(),
                 location=query.targetLocation(),
                 default_assumption = defaultAssumption,
                 exact_communities=query.getExactCommunities(),
                 isolate_violations=query.getIsolateViolations(),
-                compute_data_plane=query.getComputeDP()).answer()
+                compute_data_plane=query.getComputeDP()
+                ).answer()
     elif defaultAssumption == "":
         result = bf.q.whirlpoolIsolation(
+        # result = bf.q.safety(
             target=query.targetProperty(),
             location=query.targetLocation(),
             assumption_locations=assumptionLocations,
             assumptions=query.assumptionProperties(),
             exact_communities=query.getExactCommunities(),
             isolate_violations=query.getIsolateViolations(),
-            compute_data_plane=query.getComputeDP()).answer()
+            compute_data_plane=query.getComputeDP()
+            ).answer()
     else:
         result = bf.q.whirlpoolIsolation(
+        # result = bf.q.safety(
             target=query.targetProperty(),
             location=query.targetLocation(),
             assumption_locations=assumptionLocations,
@@ -110,7 +117,8 @@ def runIsolationVerificationQuestion(bf,query:IsolationQuery):
             default_assumption = defaultAssumption,
             exact_communities=query.getExactCommunities(),
             isolate_violations=query.getIsolateViolations(),
-            compute_data_plane=query.getComputeDP()).answer()
+            compute_data_plane=query.getComputeDP()
+            ).answer()
     return result.frame()
 
 # This function is what includes the call to the pybatfish reachability property verification question

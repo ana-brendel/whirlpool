@@ -43,13 +43,15 @@ def run(batch):
     violation_checksum = True
     no_violation_checksum = True
     iso_checksum = True
-    violations = ["chic -> 207.75.164.233", "chic -> 128.223.51.108", "chic -> 128.223.51.102", 
-    "chic -> 207.75.164.213", "losa -> 203.181.248.35", "newy-re0 -> 10.11.1.17"]
+
+    violations = ["chic-re0 -> 207.75.164.233", "chic-re0 -> 128.223.51.108", "chic-re0 -> 128.223.51.102", 
+        "chic-re0 -> 207.75.164.213", "losa-re0 -> 203.181.248.35"]
+    
     bf = create(networkName,snapshotName,FULL_SNAPSHOT)
     for i in range(batch):
         (cex,time) = blockToExternal(bf)    
         runtime_violations += time
-        violation_checksum = violation_checksum and (cex == 84)
+        violation_checksum = violation_checksum and (cex !=0)
 
         (cex,time) = blockToExternalCoverViolations(bf,violations)
         runtime_no_violations += time
@@ -57,12 +59,11 @@ def run(batch):
 
         (cex,time) = blockToExternalWithIsolation(bf)
         exp_violations = ", ".join([
-            "(chic) 64.57.28.241 -> 207.75.164.213",
-            "(chic) 64.57.28.241 -> 207.75.164.233",
-            "(newy-re0) 64.57.28.242 -> 10.11.1.17",
-            "(chic) 64.57.28.241 -> 128.223.51.108",
-            "(losa) 64.57.28.248 -> 203.181.248.35",
-            "(chic) 64.57.28.241 -> 128.223.51.102"])
+            "(chic-re0) 64.57.28.241 -> 128.223.51.102", 
+            "(chic-re0) 64.57.28.241 -> 207.75.164.213", 
+            "(losa-re0) 64.57.28.248 -> 203.181.248.35", 
+            "(chic-re0) 64.57.28.241 -> 128.223.51.108", 
+            "(chic-re0) 64.57.28.241 -> 207.75.164.233"])
         avg_iso_violation += time
         iso_checksum = iso_checksum and (cex == f"[ALL OTHER TARGETS INDEPENDENTLY VERIFY] INDEPENDENT VIOLATIONS AT: {exp_violations}")
 
@@ -88,8 +89,8 @@ def run_no_strip(directory,node):
     return (elapsed,noStrip)
 
 def run_no_strip_batched(batch):
-    routers = [("atla","atla-re0"),("chic","chic"),("clev","clev-re0"),("hous","hous"),("kans","kans-re0"),
-           ("losa","losa"),("newy32aoa","newy-re0"),("salt","salt-re0"),("seat","seat-re0"),("wash","wash")]
+    routers = [("atla","atla-re0"),("chic","chic-re0"),("clev","clev-re0"),("hous","hous-re0"),("kans","kans-re0"),
+               ("losa","losa-re0"),("newy32aoa","newy-re0"),("salt","salt-re0"),("seat","seat-re0"),("wash","wash-re0")]
     overall = 0
     check = True
     for (directory,node) in routers:

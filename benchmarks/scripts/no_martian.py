@@ -11,7 +11,12 @@ def no_martians_at(l):
 def noMartian(bf):
     target = no_martians_at(ROUTERS[0])
     enforced = list(map(no_martians_at,ROUTERS[1:]))
-    internal_assumptions = list(map(no_martians_at,[outgoingEdgesFrom("64.57.28.251"), outgoingEdgesFrom("64.57.28.252")]))
+
+    # ... using Config2Spec Configs
+    # internal_assumptions = list(map(no_martians_at,[outgoingEdgesFrom("64.57.28.251"), outgoingEdgesFrom("64.57.28.252")]))
+
+    # ... using Bagpipe/Expresso Configs
+    internal_assumptions = []
     query = IsolationQuery(target=target,assumptions=enforced + internal_assumptions)
     t = MyTimer()
     df = runIsolationVerificationQuestion(bf,query)

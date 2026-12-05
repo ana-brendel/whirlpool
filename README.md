@@ -1,9 +1,11 @@
 # whirlpool
 `whirlpool` is a _property-directed_ control plane verifier. It is implemented as a [Batfish](https://batfish.org/) question, and as such is accessible via the [_pybatfish_](https://github.com/batfish/pybatfish) Python client.
 
-**[WARNING] When you clone this repo, be sure to clone with the `--recurse-submodules` tag. Otherwise the submodule containing Batfish with the whirlpool questions will not properly clone. If you forget, you can run `git submodule update --init --recursive` in this repo to effective clone all of the submodules.**
+**`whirlpool` implementation: https://github.com/ana-brendel/batfish/tree/whirlpool (branch: whirlpool)**
 
-This repo includes a fork of Batfish which includes the implementation of `whirlpool` and instructions for running `whirlpool`. Additionally, the _notebooks_ directory contains Jupyter notebooks which show examples of using `whirlpool`. The _benchmarks_ directory contains instructions and source code for running the benchmarks which we used to evaluate `whirlpool` in the paper which is currently under submission.
+This repo includes a pointer to the fork of Batfish above which includes the implementation of `whirlpool` associated with the NSDI paper and instructions for running `whirlpool`. Additionally, the _notebooks_ directory contains Jupyter notebooks which show examples of using `whirlpool`. The _benchmarks_ directory contains instructions and source code for running the benchmarks which we used to evaluate `whirlpool` in the paper which is currently under submission.
+
+[NOTE] When you clone this repo (if you want to run the version of whirlpool associated with the NSDI '27 paper), be sure to clone with the `--recurse-submodules` tag. Otherwise the submodule containing Batfish with the whirlpool questions will not properly clone. If you forget, you can run `git submodule update --init --recursive` in this repo to effective clone all of the submodules.
 
 ### Getting Started
 In order to install, build and run the version of Batfish which contains `whirlpool, do the following:
@@ -31,4 +33,4 @@ This command will not terminate, but it will start the Batfish process so that t
 The jupyter notebooks (`IsolationExamples.ipynb` and `ReachabilityExamples.ipynb`) within the _notebooks_ directory contain descriptions of the API and examples of how `whirlpool` can be used. These notebooks include how to make safety property verification queries and liveness property verification queries respectively.
 
 ### Running Benchmarks
-To run the (publicly available) benchmarks which we used to evaluate `whirlpool`, please refer to the README in the [_benchmarks_](/benchmarks/README.md) repo.
+To run the (publicly available) benchmarks which we used to evaluate `whirlpool`, please refer to the README in the [_benchmarks_](/benchmarks/README.md) directory.

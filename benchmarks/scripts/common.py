@@ -7,9 +7,9 @@ MARTIANS = [ "0.0.0.0/0", "10.0.0.0/8", "127.0.0.0/8", "169.254.0.0/16", "172.16
     "192.168.0.0/16", "198.18.0.0/15", "224.0.0.0/4", "240.0.0.0/4", "255.255.255.255/32" ]
 
 FULL_SNAPSHOT = "../internet2/all"
-INDIVIDUAL_SNAPS = "../internet2/individuals"
+INDIVIDUAL_SNAPS = "../internet2/individual"
 
-ROUTERS = ["atla-re0","chic","clev-re0","hous","kans-re0","losa","newy-re0","salt-re0","seat-re0","wash"]
+ROUTERS = ["atla-re0","chic-re0","clev-re0","hous-re0","kans-re0","losa-re0","newy-re0","salt-re0","seat-re0","wash-re0"]
 
 class MyTimer:
     def __init__(self):
@@ -22,12 +22,15 @@ class MyTimer:
 def getJson(f):
     with open(f, 'r') as file:
         return json.load(file)
+
+def count_arrows(text: str) -> int:
+    return text.count("->")
     
 def counterexamplesCount(df) -> int:
     total = 0
     for k in df.itertuples():
         if k.Counterexample != "":
-            total += 1
+            total += count_arrows(k.Network_Locations)
     return total
 
 def counterexamples(df):
