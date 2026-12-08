@@ -37,7 +37,7 @@ if __name__ == "__main__":
     elif TEST_TYPE == "isolationScale":
         tests = [50,75,100,125,150,175]
         if len(sys.argv) == 4:
-            useEBGPNetwork = sys.argv[5] == "eBGP"
+            useEBGPNetwork = sys.argv[3] == "eBGP"
             runSafetyScalability(useEBGPNetwork,tests,BATCH_SIZE)
         elif len(sys.argv) == 6:
             useEBGPNetwork = sys.argv[5] == "eBGP"
@@ -51,7 +51,7 @@ if __name__ == "__main__":
     elif TEST_TYPE == "reachabilityScale":
         tests = [50,100,150,200,250,300]
         if len(sys.argv) == 4:
-            useEBGPNetwork = sys.argv[5] == "eBGP"
+            useEBGPNetwork = sys.argv[3] == "eBGP"
             runLivenessScalability(useEBGPNetwork,tests,BATCH_SIZE)
         elif len(sys.argv) == 6:
             useEBGPNetwork = sys.argv[5] == "eBGP"
