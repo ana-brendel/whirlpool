@@ -5,7 +5,7 @@
 
 This repo includes a pointer to the fork of Batfish above which includes the implementation of `whirlpool` associated with the NSDI paper and instructions for running `whirlpool`. Additionally, the _notebooks_ directory contains Jupyter notebooks which show examples of using `whirlpool`. The _benchmarks_ directory contains instructions and source code for running the benchmarks which we used to evaluate `whirlpool` in the paper which is currently under submission.
 
-[NOTE] When you clone this repo (if you want to run the version of whirlpool associated with the NSDI '27 paper), be sure to clone with the `--recurse-submodules` tag. Otherwise the submodule containing Batfish with the whirlpool questions will not properly clone. If you forget, you can run `git submodule update --init --recursive` in this repo to effective clone all of the submodules. The branch that the submodule points to is `whirlpool.v1`
+[**NOTE**] When you clone this repo (if you want to run the version of whirlpool associated with the NSDI '27 paper), be sure to clone with the `--recurse-submodules` tag. Otherwise the submodule containing Batfish with the whirlpool questions will not properly clone. If you forget, you can run `git submodule update --init --recursive` in this repo to effective clone all of the submodules. The branch that the submodule points to is `whirlpool.v1`, so you can also run it directly from the fork if you prefer.
 
 ### Getting Started
 In order to install, build and run the version of Batfish which contains `whirlpool, do the following:
