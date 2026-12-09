@@ -33,18 +33,18 @@ This command will not terminate, but it will start the Batfish process so that t
 The jupyter notebooks (`IsolationExamples.ipynb` and `ReachabilityExamples.ipynb`) within the _notebooks_ directory contain descriptions of the API and examples of how `whirlpool` can be used. These notebooks include how to make safety property verification queries and liveness property verification queries respectively.
 
 ### Running Benchmarks
-To run the (publicly available) benchmarks which we used to evaluate `whirlpool`, please refer to the README in the [_benchmarks_](/benchmarks/README.md) directory.
+To run the (publicly available) benchmarks which we used to evaluate `whirlpool`, please refer to the README in the [_benchmarks_](/benchmarks/README.md) directory. The benchmarks are located on the `nsdi_27_artifact` branch, so if you don't see any of the benchmarks scripts or notes, make sure you're on that branch.
 
 ### `whirlpool` Versions
-The different versions or iterations of `whirlpool` are kept as different branches in this fork of [Batfish](https://github.com/ana-brendel/batfish).
+The different versions or iterations of `whirlpool` are kept as different branches in this fork of [Batfish](https://github.com/ana-brendel/batfish). Those branches and their descriptions are listed below:
 
-#### Branch: [`whirlpool`](https://github.com/ana-brendel/batfish/tree/whirlpool)
+#### [`whirlpool`](https://github.com/ana-brendel/batfish/tree/whirlpool)
 This will be the must recent branch or the most comprehensive version. Currently, this branch matches the version 1 branch.
 
-#### Branch: [`whirlpool.v1`](https://github.com/ana-brendel/batfish/tree/whirlpool.v1)
+#### [`whirlpool.v1`](https://github.com/ana-brendel/batfish/tree/whirlpool.v1)
 This is the version associated with the NSDI '27 paper, and this is also the version that is pinned in this repo as the batfish module.
 
-#### Branch: `whirlpool.v2`
+#### [`whirlpool.v2`](https://github.com/ana-brendel/batfish/tree/whirlpool.v2)
 This is a more recent version of `whirlpool` being developed, it currently makes the following additions to `whirlpool`:
 - Interference considers route preference. A competing route doesn’t count as interference if BGP would prefer routes from the “good” path over it, based on weight, local preference, and AS-path length.
 - Isolation and interference account for loop prevention and iBGP rules. Routes that BGP would drop are no longer reported as violations. That covers AS-path loops, route-reflection loops and iBGP routes that aren’t reflected. This is on by default and can be turned off.
