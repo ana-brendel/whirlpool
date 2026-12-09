@@ -28,14 +28,17 @@ def comparisons(batch):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3 and len(sys.argv) != 4 and len(sys.argv) != 5 and len(sys.argv) != 6:
-        print("Expects 2 command line arguments. The first should be the type of benchmark to run (internet2 or isolationScale or reachabilityScale). The second should be the number of times the test should run and be averaged.")
+        print("Expects at least 2 command line arguments.")
+        print("The first should be the type of benchmark to run (internet2 or isolationScale or reachabilityScale).")
+        print("The second should be the number of times the test should run and be averaged.")
+        print("For isolationScale and reachabilityScale, you need to provide iBGP or eBGP as a third arugment.")
     TEST_TYPE = sys.argv[1]
     BATCH_SIZE = int(sys.argv[2])
     print()
     if TEST_TYPE == "internet2" and len(sys.argv) == 3:
         comparisons(BATCH_SIZE)
     elif TEST_TYPE == "isolationScale":
-        tests = [50,75,100,125,150,175]
+        tests = [50,75,100,125,150,175,200]
         if len(sys.argv) == 4:
             useEBGPNetwork = sys.argv[3] == "eBGP"
             runSafetyScalability(useEBGPNetwork,tests,BATCH_SIZE)
@@ -43,11 +46,11 @@ if __name__ == "__main__":
             useEBGPNetwork = sys.argv[5] == "eBGP"
             lowest = int(sys.argv[3])
             highest = int(sys.argv[4])
-            assert lowest in tests and highest in tests, "Ranges provided not in the set of tests (50,75,100,125,150,175)"
+            assert lowest in tests and highest in tests, "Ranges provided not in the set of tests (50,75,100,125,150,175,200)"
             restricted = list(filter(lambda l: lowest <= l and l <= highest,tests))
             runSafetyScalability(useEBGPNetwork,restricted,BATCH_SIZE)
         else:
-            print("Either no range is provided, or user provides the smallest (inclusive) and largest (inclusive) test to run (out of 50,75,100,125,150,175).")
+            print("Either no range is provided, or user provides the smallest (inclusive) and largest (inclusive) test to run (out of 50,75,100,125,150,175,200).")
     elif TEST_TYPE == "reachabilityScale":
         tests = [50,100,150,200,250,300]
         if len(sys.argv) == 4:

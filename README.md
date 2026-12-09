@@ -5,7 +5,7 @@
 
 This repo includes a pointer to the fork of Batfish above which includes the implementation of `whirlpool` associated with the NSDI paper and instructions for running `whirlpool`. Additionally, the _notebooks_ directory contains Jupyter notebooks which show examples of using `whirlpool`. The _benchmarks_ directory contains instructions and source code for running the benchmarks which we used to evaluate `whirlpool` in the paper which is currently under submission.
 
-[NOTE] When you clone this repo (if you want to run the version of whirlpool associated with the NSDI '27 paper), be sure to clone with the `--recurse-submodules` tag. Otherwise the submodule containing Batfish with the whirlpool questions will not properly clone. If you forget, you can run `git submodule update --init --recursive` in this repo to effective clone all of the submodules.
+[NOTE] When you clone this repo (if you want to run the version of whirlpool associated with the NSDI '27 paper), be sure to clone with the `--recurse-submodules` tag. Otherwise the submodule containing Batfish with the whirlpool questions will not properly clone. If you forget, you can run `git submodule update --init --recursive` in this repo to effective clone all of the submodules. The branch that the submodule points to is `whirlpool.v1`
 
 ### Getting Started
 In order to install, build and run the version of Batfish which contains `whirlpool, do the following:
@@ -34,3 +34,18 @@ The jupyter notebooks (`IsolationExamples.ipynb` and `ReachabilityExamples.ipynb
 
 ### Running Benchmarks
 To run the (publicly available) benchmarks which we used to evaluate `whirlpool`, please refer to the README in the [_benchmarks_](/benchmarks/README.md) directory.
+
+### `whirlpool` Versions
+The different versions or iterations of `whirlpool` are kept as different branches in this fork of [Batfish](https://github.com/ana-brendel/batfish).
+
+#### Branch: [`whirlpool`](https://github.com/ana-brendel/batfish/tree/whirlpool)
+This will be the must recent branch or the most comprehensive version. Currently, this branch matches the version 1 branch.
+
+#### Branch: [`whirlpool.v1`](https://github.com/ana-brendel/batfish/tree/whirlpool.v1)
+This is the version associated with the NSDI '27 paper, and this is also the version that is pinned in this repo as the batfish module.
+
+#### Branch: `whirlpool.v2`
+This is a more recent version of `whirlpool` being developed, it currently makes the following additions to `whirlpool`:
+- Interference considers route preference. A competing route doesn’t count as interference if BGP would prefer routes from the “good” path over it, based on weight, local preference, and AS-path length.
+- Isolation and interference account for loop prevention and iBGP rules. Routes that BGP would drop are no longer reported as violations. That covers AS-path loops, route-reflection loops and iBGP routes that aren’t reflected. This is on by default and can be turned off.
+- Good-path search only returns paths BGP could actually use. It no longer returns paths with loops or with invalid iBGP relaying.
